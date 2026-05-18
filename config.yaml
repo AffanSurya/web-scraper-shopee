@@ -1,0 +1,67 @@
+# ============================================================
+# Shopee Web Scraper — Configuration
+# ============================================================
+
+# --- Scraper Settings ---
+scraper:
+  # Target Shopee marketplace (id = Indonesia, sg = Singapore, my = Malaysia, etc.)
+  marketplace: "id"
+
+  # Base URL will be auto-resolved from marketplace:
+  #   id -> https://shopee.co.id
+  #   sg -> https://shopee.sg
+  #   my -> https://shopee.com.my
+
+  # Search keywords to scrape
+  keywords:
+    - "laptop gaming"
+    - "mouse wireless"
+
+  # Max pages per keyword (each page ≈ 60 items)
+  max_pages: 2
+
+  # Delay between requests in seconds (randomized ±50%)
+  request_delay: 3
+
+  # Max retry attempts per failed request
+  max_retries: 3
+
+# --- Output Settings ---
+output:
+  # Output format: "csv", "json", or "both"
+  format: "both"
+
+  # Output directory (relative to project root)
+  directory: "data"
+
+  # Whether to append to a master file for historical tracking
+  enable_master_file: true
+
+# --- Schedule (for Choreo cron) ---
+schedule:
+  # Cron expression: Every Monday and Thursday at 09:00 WIB (02:00 UTC)
+  cron: "0 2 * * 1,4"
+
+# --- Proxy & Auth Settings ---
+proxy:
+  # Set to true to enable proxy
+  enabled: false
+  # Proxy URL — can also be set via SCRAPER_PROXY_URL env var
+  # url: "http://user:pass@proxy-host:port"
+
+auth:
+  # Shopee frequently blocks automated requests (Error 90309999).
+  # To bypass this, login to Shopee in your normal browser, copy your cookies,
+  # and paste them here or set the SCRAPER_COOKIE env var.
+  cookie: ""
+
+# --- Notification Settings (Phase 2) ---
+notification:
+  telegram:
+    enabled: false
+    # Set via env vars: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+
+# --- Logging ---
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/scraper.log"

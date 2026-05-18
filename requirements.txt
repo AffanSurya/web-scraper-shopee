@@ -1,0 +1,9 @@
+# Core
+pyyaml==6.*
+playwright==1.52.*
+
+# Data processing
+pandas==2.*
+
+# Notification (Phase 2)
+# python-telegram-bot==21.*
